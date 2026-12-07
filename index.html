@@ -1,11 +1,25 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-lang="ar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الدعم والتواصل — مقاضي</title>
-<meta name="description" content="الدعم والتواصل — مقاضي">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600&display=swap" rel="stylesheet">
+<meta name="description" content="الدعم والتواصل — مقاضي · Maqadi Support &amp; Contact">
+<script>
+(function () {
+  var lang = "ar";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var saved = null; try { saved = localStorage.getItem("maqadi-support-lang"); } catch (e) {}
+    if (q === "ar" || q === "en") lang = q;
+    else if (saved === "ar" || saved === "en") lang = saved;
+    else lang = /^ar/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "ar" : "en";
+  } catch (e) {}
+  var h = document.documentElement;
+  h.setAttribute("data-lang", lang); h.lang = lang; h.dir = lang === "ar" ? "rtl" : "ltr";
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,500&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #f6f4ef; --card: #ffffff; --fg: #1f232b; --muted: #5c606a; --soft: #9a9ca3; --accent: #8a9a7b;
@@ -41,10 +55,26 @@ h3 { font-size: .75rem; font-weight: 700; text-transform: none; letter-spacing: 
 a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 3px; }
 footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid rgba(127,127,127,.2); font-size: .85rem; color: var(--soft); }
 @media (min-width: 640px) { .wrap { padding-top: 5rem; } .card { padding: 2.25rem; } .intro, .body { font-size: 1.05rem; } }
+
+/* language switch */
+.lang-switch { position: absolute; top: 1.1rem; inset-inline-end: 1.25rem; display: inline-flex; background: var(--card); border-radius: 999px; padding: 3px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 14px -8px rgba(0,0,0,.18); }
+.lang-switch button { border: 0; background: transparent; color: var(--muted); font: 500 .85rem/1 var(--sans); padding: .55rem .9rem; border-radius: 999px; cursor: pointer; }
+.lang-switch button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.wrap { position: relative; }
+[data-lang-block] { display: none; }
+html[data-lang="ar"] [data-lang-block="ar"], html[data-lang="en"] [data-lang-block="en"] { display: block; }
+[data-lang-block="en"] { --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-family: var(--sans); }
+[data-lang-block="en"] .eyebrow { text-transform: uppercase; letter-spacing: .12em; }
+.note { margin-top: 3rem; font-size: .9rem; color: var(--soft); }
 </style>
 </head>
 <body>
 <main class="wrap">
+<div class="lang-switch" role="group" aria-label="Language / اللغة">
+<button type="button" data-set-lang="ar" lang="ar">العربية</button>
+<button type="button" data-set-lang="en" lang="en">English</button>
+</div>
+<div data-lang-block="ar" lang="ar" dir="rtl">
 <header>
 <p class="eyebrow">الدعم</p>
 <h1>الدعم والتواصل</h1>
@@ -73,6 +103,54 @@ footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid rgba(127,1
 <section><h2><span class="num">09</span><span>الشروط والخصوصية</span></h2>
 <div class="body"><ul><li><a href="https://terms-maqadi.alignedlifeapps.com/">الشروط والأحكام</a></li><li><a href="https://privacypolicy-maqadi.alignedlifeapps.com/">سياسة الخصوصية</a></li></ul></div></section>
 <footer>© Aligned Life Apps</footer>
+</div>
+<div data-lang-block="en" lang="en" dir="ltr">
+<header>
+<p class="eyebrow">Support</p>
+<h1>Support &amp; Contact</h1>
+<p class="updated">Maqadi app</p>
+</header>
+<div class="card"><h2>Contact us</h2><ul><li>Have a question or a problem with the app? Email us at: <a href="mailto:maqadi@alignedlifeapps.com">maqadi@alignedlifeapps.com</a></li><li>In your message, tell us your phone model and what happened in detail — a screenshot really helps.</li></ul></div>
+<div class="intro"><p>Here you'll find answers to the most common questions about Maqadi. If you can't find your answer, email us at the address above.</p>
+<p>The app is in Arabic, so the button names inside the app are shown in brackets.</p></div>
+<section><h2><span class="num">01</span><span>Subscription and free trial</span></h2>
+<div class="body"><p>Maqadi offers a monthly and a yearly subscription, and each may include a 7-day free trial for new subscribers. The price and trial length are shown before you confirm the purchase.</p>
+<p>If you don't want the paid subscription to start after the trial, cancel at least 24 hours before it ends.</p></div></section>
+<section><h2><span class="num">02</span><span>How do I cancel my subscription?</span></h2>
+<div class="body"><ul><li>Open “Settings” on your iPhone</li><li>Tap your name at the top, then “Subscriptions”</li><li>Choose Maqadi, then “Cancel Subscription”</li></ul>
+<p>Deleting the app or erasing your data does not cancel the subscription. Your subscription stays active until the end of the paid period.</p></div></section>
+<section><h2><span class="num">03</span><span>How do I restore my subscription?</span></h2>
+<div class="body"><p>If you changed phones, or deleted and reinstalled the app, open the subscription screen and tap “Restore” (<bdi dir="rtl" lang="ar">استعادة</bdi>). You need to be signed in with the same Apple account you subscribed with.</p></div></section>
+<section><h2><span class="num">04</span><span>Refunds</span></h2>
+<div class="body"><p>Payments and refunds are handled by Apple. To request a refund, go to <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> and choose the purchase.</p></div></section>
+<section><h2><span class="num">05</span><span>Changing my settings or plan</span></h2>
+<div class="body"><ul><li>To change the supermarket, budget, household size or allergies: “My account → Edit settings” (<bdi dir="rtl" lang="ar">حسابي ← عدّل الإعدادات</bdi>)</li><li>For a new plan for the same week: “New plan” (<bdi dir="rtl" lang="ar">خطة جديدة</bdi>) on the plan screen</li><li>To turn the weekly plan reminder on or off: “My account” (<bdi dir="rtl" lang="ar">حسابي</bdi>)</li></ul></div></section>
+<section><h2><span class="num">06</span><span>The photo features aren't working</span></h2>
+<div class="body"><ul><li>Make sure you've allowed Maqadi to use the camera and photos in your iPhone's “Settings → Maqadi”</li><li>For a meal photo: take the picture from above, in good light</li><li>For a fridge photo: move the camera closer to the shelves, or choose your ingredients with “Type them” (<bdi dir="rtl" lang="ar">اكتبها</bdi>)</li><li>There's a daily limit on photos. If you've reached it, try again tomorrow</li><li>Make sure your phone is connected to the internet</li></ul></div></section>
+<section><h2><span class="num">07</span><span>Prices and calories</span></h2>
+<div class="body"><p>Prices are estimates, based on average Saudi prices from the General Authority for Statistics, and may vary by supermarket and branch. Calories are estimates too, and the app is not a substitute for a doctor or dietitian.</p></div></section>
+<section><h2><span class="num">08</span><span>Erasing my data</span></h2>
+<div class="body"><p>Your settings, plan and list are saved on your phone. To erase them all: “My account → Start over” (<bdi dir="rtl" lang="ar">حسابي ← ابدأ من جديد</bdi>), or delete the app. Erasing doesn't affect your Apple subscription. To delete the anonymous usage statistics linked to your phone, email us at the address above.</p></div></section>
+<section><h2><span class="num">09</span><span>Terms and privacy</span></h2>
+<div class="body"><ul><li><a href="https://terms-maqadi.alignedlifeapps.com/?lang=en">Terms &amp; Conditions</a></li><li><a href="https://privacypolicy-maqadi.alignedlifeapps.com/?lang=en">Privacy Policy</a></li></ul></div></section>
+<footer>© Aligned Life Apps</footer>
+</div>
 </main>
+<script>
+(function () {
+  var titles = { ar: "الدعم والتواصل — مقاضي", en: "Support & Contact — Maqadi" };
+  function setLang(lang, save) {
+    var h = document.documentElement;
+    h.setAttribute("data-lang", lang); h.lang = lang; h.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = titles[lang];
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang ? "true" : "false"); });
+    if (save) { try { localStorage.setItem("maqadi-support-lang", lang); } catch (e) {} }
+  }
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang"), true); });
+  });
+  setLang(document.documentElement.getAttribute("data-lang") || "ar", false);
+})();
+</script>
 </body>
 </html>
